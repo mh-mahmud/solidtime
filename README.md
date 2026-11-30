@@ -335,3 +335,66 @@ fox@fox-ThinkPad-T580:~/phpapp/solidtime$ ./vendor/bin/sail artisan test --filte
 
   Tests:    4 passed (4 assertions)
   Duration: 2.55s
+
+
+
+
+Final Test:-
+
+   PASS  Tests\Unit\Endpoint\Api\V1\RunningTimerConstraintTest
+  ✓ database refuses second running entry                                                                                                                                        2.21s  
+  ✓ api returns same error as application check                                                                                                                                  0.09s  
+
+  Tests:    2 passed (3 assertions)
+  Duration: 2.80s
+
+fox@fox-ThinkPad-T580:~/phpapp/solidtime$ ./vendor/bin/sail artisan test --filter=RunningTimeEntryIndexMigrationTest
+
+   PASS  Tests\Unit\Migrations\RunningTimeEntryIndexMigrationTest
+  ✓ migration resolves duplicates without deleting rows                                                                                                                          1.95s  
+
+  Tests:    1 passed (4 assertions)
+  Duration: 2.46s
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Unit\Endpoint\Api\V1\TimeEntryEndpointTest > index endpoint returns only non active time entries                                  UniqueConstraintViolationException   
+  SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "time_entries_one_running_per_user"
+DETAIL:  Key (user_id)=(484a8511-de2c-443e-bd7e-d23b5f7d97fd) already exists. (Connection: pgsql_test, Host: pgsql_test, Port: 5432, Database: laravel, SQL: insert into "time_entries" ("type", "description", "start", "end", "billable", "is_imported", "tags", "user_id", "member_id", "task_id", "project_id", "organization_id", "billable_rate", "client_id", "id", "updated_at", "created_at") values (work, Tenetur iste voluptas ea quo., 2026-03-09 07:42:09, ?, 1, 0, [], 484a8511-de2c-443e-bd7e-d23b5f7d97fd, 1e1e301c-2455-4a4d-b2f5-0d8cf5bc9e7d, ?, ?, ace283a9-c440-4fce-9c4e-761bea4f219a, ?, ?, 6fa6ba97-b56f-49f3-9cba-8708e96856a9, 2026-11-30 06:14:08, 2026-11-30 06:14:08))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:857
+    853▕             exceptionType=(isUniqueConstraintError = this->isUniqueConstraintError(e))
+    854▕                 ? UniqueConstraintViolationException::class
+    855▕                 : QueryException::class;
+    856▕ 
+  ➜ 857▕             $exception = new $exceptionType(
+    858▕                 $this->getNameWithReadWriteType(),
+    859▕                 $query,
+    860▕                 this->prepareBindings(bindings),
+    861▕                 $e,
+
+      +23 vendor frames 
+  24  tests/Unit/Endpoint/Api/V1/TimeEntryEndpointTest.php:228
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Unit\Endpoint\Api\V1\UserTimeEntryEndpointTest > my active endpoint logs a warning if user has multiple active time entries and…  UniqueConstraintViolationException   
+  SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "time_entries_one_running_per_user"
+DETAIL:  Key (user_id)=(a1903080-d681-4559-a12d-c3b6ca22f2e5) already exists. (Connection: pgsql_test, Host: pgsql_test, Port: 5432, Database: laravel, SQL: insert into "time_entries" ("type", "description", "start", "end", "billable", "is_imported", "tags", "user_id", "member_id", "task_id", "project_id", "organization_id", "billable_rate", "client_id", "id", "updated_at", "created_at") values (work, Quas ut et veritatis., 2026-11-30 06:14:36, ?, 1, 0, [], a1903080-d681-4559-a12d-c3b6ca22f2e5, 1ebd34ab-5ca1-4c6a-8346-1a5330f24544, ?, ?, ea1f8c3c-bb3a-44cf-8480-f7309c0bd06b, ?, ?, 0db37968-d396-4c0b-be03-1f00093932be, 2026-11-30 06:14:36, 2026-11-30 06:14:36))
+
+  at vendor/laravel/framework/src/Illuminate/Database/Connection.php:857
+    853▕             exceptionType=(isUniqueConstraintError = this->isUniqueConstraintError(e))
+    854▕                 ? UniqueConstraintViolationException::class
+    855▕                 : QueryException::class;
+    856▕ 
+  ➜ 857▕             $exception = new $exceptionType(
+    858▕                 $this->getNameWithReadWriteType(),
+    859▕                 $query,
+    860▕                 this->prepareBindings(bindings),
+    861▕                 $e,
+
+      +19 vendor frames 
+  20  tests/Unit/Endpoint/Api/V1/UserTimeEntryEndpointTest.php:51
+
+
+  Tests:    2 failed, 203 passed (723 assertions)
+  Duration: 31.87s
+

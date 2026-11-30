@@ -627,12 +627,21 @@ class TimeEntryController extends Controller
         try {
             return $this->storeTimeEntry($organization, $member, $request);
         } catch (QueryException $e) {
-            // Translate the DB-level unique violation into the same API error
-            // the application check produces today, so the response is unchanged.
+
+            \Log::error('QueryException in store', [
+                'errorInfo' => $e->errorInfo,
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
             if ($this->isRunningTimeEntryUniqueViolation($e)) {
                 throw new TimeEntryStillRunningApiException;
             }
             throw $e;
+            
+            // if ($this->isRunningTimeEntryUniqueViolation($e)) {
+            //     throw new TimeEntryStillRunningApiException;
+            // }
+            // throw $e;
         } finally {
             $lock?->release();
         }

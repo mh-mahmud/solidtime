@@ -32,21 +32,23 @@ class RunningTimerConstraintTest extends TestCase
     {
         $user = User::factory()->create();
         $org = Organization::factory()->create();
-        $member = Member::factory()->for($org)->for($user)->create();
+        $member = Member::factory()->for($org)->for($user)->create(['role' => \App\Enums\Role::Owner->value]);
 
         TimeEntry::factory()->for($org)->for($member)->for($user)->create(['end' => null]);
 
-        $response = $this->actingAs($user)->postJson(
-            "/v1/organizations/{$org->getKey()}/time-entries",
+        $response = $this->actingAs($user, 'api')->postJson(
+            "/api/v1/organizations/{$org->getKey()}/time-entries",
             [
                 'member_id' => $member->getKey(),
-                'start' => now()->toIso8601String(),
+                'start' => now()->utc()->format('Y-m-d\TH:i:s\Z'),
                 'end' => null,
                 'billable' => false,
             ]
         );
 
         $response->assertStatus(400);
-        $response->assertJsonPath('error.code', 'time_entry_still_running');
+        $response->assertJsonPath('key', 'time_entry_still_running');
     }
+
+
 }
