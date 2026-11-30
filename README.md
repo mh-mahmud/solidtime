@@ -393,6 +393,8 @@ DETAIL:  Key (user_id)=(a1903080-d681-4559-a12d-c3b6ca22f2e5) already exists. (C
 
       +19 vendor frames 
   20  tests/Unit/Endpoint/Api/V1/UserTimeEntryEndpointTest.php:51
+  Tests:    2 failed, 203 passed (723 assertions)
+  Duration: 31.87s
 
 
 ### I Tried to submit all test & finally done:
@@ -443,6 +445,5 @@ DETAIL:  Key (user_id)=(a1903080-d681-4559-a12d-c3b6ca22f2e5) already exists. (C
 
 
 
-  Tests:    2 failed, 203 passed (723 assertions)
-  Duration: 31.87s
+
 
