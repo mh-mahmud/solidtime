@@ -395,6 +395,54 @@ DETAIL:  Key (user_id)=(a1903080-d681-4559-a12d-c3b6ca22f2e5) already exists. (C
   20  tests/Unit/Endpoint/Api/V1/UserTimeEntryEndpointTest.php:51
 
 
+### I Tried to submit all test & finally done:
+
+   PASS  Tests\Unit\Jobs\RecalculateBillableRatesJobTest
+  ✓ job recomputes rate from current db state not payload                                                                                                                        3.56s  
+  ✓ out of order jobs converge to current rate                                                                                                                                   0.14s  
+  ✓ duplicate job is idempotent                                                                                                                                                  0.17s  
+  ✓ ten dispatches in one minute create one unique job                                                                                                                           0.16s  
+
+  Tests:    4 passed (4 assertions)
+  Duration: 5.28s
+
+
+   PASS  Tests\Unit\Endpoint\Api\V1\RunningTimerConstraintTest
+  ✓ database refuses second running entry                                                                                                                                        3.10s  
+  ✓ api returns same error as application check                                                                                                                                  0.17s  
+
+  Tests:    2 passed (3 assertions)
+  Duration: 4.14s
+
+
+   PASS  Tests\Unit\Migrations\RunningTimeEntryIndexMigrationTest
+  ✓ migration resolves duplicates without deleting rows                                                                                                                          3.31s  
+
+  Tests:    1 passed (4 assertions)
+  Duration: 4.23s
+
+
+   PASS  Tests\Unit\Endpoint\Api\V1\UserTimeEntryEndpointTest
+  ✓ my active endpoint returns unauthorized if user is not logged in                                                                                                             3.54s  
+  ✓ my active endpoint returns current time entry of logged in user                                                                                                              0.18s  
+  ✓ my active endpoint logs a warning if user has multiple active time entries and return the latest one                                                                         0.16s  
+  ✓ my active endpoint returns not found if user has no active time entry                                                                                                        0.21s  
+
+  Tests:    4 passed (7 assertions)
+  Duration: 5.13s
+
+   PASS  Tests\Unit\Endpoint\Api\V1\UserTimeEntryEndpointTest
+  ✓ my active endpoint returns unauthorized if user is not logged in                                                                                                             0.38s  
+  ✓ my active endpoint returns current time entry of logged in user                                                                                                              0.26s  
+  ✓ my active endpoint logs a warning if user has multiple active time entries and return the latest one                                                                         0.15s  
+  ✓ my active endpoint returns not found if user has no active time entry                                                                                                        0.13s  
+
+  Tests:    1 risky, 204 passed (726 assertions)
+  Duration: 58.25s
+
+
+
+
   Tests:    2 failed, 203 passed (723 assertions)
   Duration: 31.87s
 
